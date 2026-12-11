@@ -13,7 +13,8 @@ if args.action=='prepare':
     current=subprocess.run(['git','remote','get-url','origin'],cwd=ROOT,capture_output=True,text=True)
     if current.returncode:run(['git','remote','add','origin',expected])
     elif current.stdout.strip()!=expected:raise RuntimeError('Existing origin differs; refusing to replace it')
-    run(['git','config','credential.helper','!'+shlex.quote(gh)+' auth git-credential'])
+    run(['git','config','--replace-all','credential.helper',''])
+    run(['git','config','--add','credential.helper','!'+shlex.quote(gh)+' auth git-credential'])
     run(['git','add','-A']);run(['git','diff','--cached','--check'])
     if subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT).returncode:
         run(['git','commit','-m','Build GitHub-only public sector account intelligence dashboard'])

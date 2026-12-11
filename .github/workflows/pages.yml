@@ -14,8 +14,26 @@ concurrency:
   group: pages-deployment
   cancel-in-progress: false
 jobs:
-  deploy:
+  access:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.access.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check private Pages eligibility
+        id: access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_pages.py --probe
+  deploy:
+    needs: access
+    if: needs.access.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
