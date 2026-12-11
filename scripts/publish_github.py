@@ -19,5 +19,5 @@ if args.action=='prepare':
         run(['git','commit','-m','Build GitHub-only public sector account intelligence dashboard'])
     print('Prepared reviewed source and actual data for the private GitHub repository.')
 else:
-    run(['git','push','-u','origin','main'])
+    run(['git','-c','credential.helper=','-c','credential.helper=!'+shlex.quote(gh)+' auth git-credential','push','-u','origin','main'])
     print('Published source to https://github.com/sarahghafoor/david-thirakul-territory')
