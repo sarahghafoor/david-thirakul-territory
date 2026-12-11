@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+.cache/
+.wrangler/
+.dev.vars
+.env*
+__pycache__/
+*.pyc
+test-results/
+.DS_Store
+.tools/
+dist/
+public/data/
+artifacts/*.zip
+data/raw/
+data/reviews.json

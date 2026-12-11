@@ -1,0 +1,40 @@
+name: Daily strategic opportunity watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 11 * * *'
+    - cron: '30 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: intelligence-refresh
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select 07:30 Eastern schedule
+        id: schedule
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: python scripts/schedule.py intelligence
+      - name: Install ingestion dependencies
+        if: steps.schedule.outputs.run == 'true'
+        run: pip install -r requirements.txt
+      - name: Verify strategic evidence and refresh notices
+        if: steps.schedule.outputs.run == 'true'
+        run: python scripts/refresh.py intelligence
+      - name: Monday territory briefing
+        if: steps.schedule.outputs.run == 'true'
+        run: |
+          python -c "from datetime import datetime; from zoneinfo import ZoneInfo; import subprocess; subprocess.run(['python','scripts/briefing.py'],check=True) if datetime.now(ZoneInfo('America/Toronto')).weekday()==0 else None"
+      - name: Commit verified intelligence
+        if: steps.schedule.outputs.run == 'true'
+        run: python scripts/commit_refresh.py intelligence

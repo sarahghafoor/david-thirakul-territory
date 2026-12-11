@@ -1,0 +1,1 @@
+{"name":"public-sector-account-intelligence","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","build":"python3 scripts/build.py","dev":"python3 scripts/serve.py --port 8000","refresh:procurement":"python3 scripts/refresh.py procurement --incremental","refresh:intelligence":"python3 scripts/refresh.py intelligence"}}

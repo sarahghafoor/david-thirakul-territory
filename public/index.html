@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Source-backed public-sector account intelligence for a Canadian SAP territory.">
+  <title>Public Sector Account Intelligence</title>
+  <link rel="stylesheet" href="./styles.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Account navigation">
+    <a class="brand" href="./"><span class="brand-mark">PS</span><span>ACCOUNT<br><strong>INTELLIGENCE</strong></span></a>
+    <div class="sidebar-label">YOUR TERRITORY</div><nav id="accounts"></nav>
+    <div class="sidebar-bottom"><span class="private-dot"></span> Territory workspace<br><small>David Thirakul · Canadian public sector</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="eyebrow">PUBLIC SECTOR · CANADA</span><h1>Public Sector Account Intelligence</h1></div><div class="topbar-right"><span class="status-chip" id="connection">Connecting</span><button id="refresh" class="button secondary">Refresh view</button></div></header>
+    <main id="main"><div class="banner"><div><span class="eyebrow">DAVID THIRAKUL — TERRITORY</span><h2 id="account-title">One territory. A clearer view.</h2><p id="account-subtitle">Follow the evidence. Understand the accounts. Find the next conversation.</p></div><div class="banner-meta" id="asof">Official-source intelligence</div></div>
+      <nav id="tabs" class="tabs" aria-label="Dashboard sections"></nav>
+      <div id="coverage-notice" class="notice" role="status"></div>
+      <section class="content" aria-live="polite"><div class="section-title"><div><span class="eyebrow" id="scope">ALL FIVE ACCOUNTS</span><h2 id="view-title">Territory overview</h2></div><button class="button secondary" id="export">Export filtered awards</button></div>
+        <div class="review-backup"><button id="export-reviews" class="button secondary">Export review backup</button> <button id="import-reviews" class="button secondary">Import reviews</button><input id="review-file" type="file" accept="application/json,.json" hidden><span>Reviews stay in this browser across data refreshes.</span></div><div id="filters" class="filters"></div><div id="view"><div class="empty">Loading official data…</div></div>
+      </section>
+      <footer>Disclosed awards are contractual commitments, not payments or annual spending. Research priorities are not deal forecasts.</footer>
+    </main>
+  </div>
+  <dialog id="details"><div class="dialog-head"><h2>Source record</h2><button id="close-dialog" class="button secondary" aria-label="Close details">Close ✕</button></div><div id="detail-content"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>

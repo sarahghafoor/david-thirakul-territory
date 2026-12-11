@@ -1,0 +1,42 @@
+name: Weekly procurement refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 1'
+    - cron: '0 11 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: procurement-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select 06:00 Eastern schedule
+        id: schedule
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: python scripts/schedule.py procurement
+      - name: Install ingestion dependencies
+        if: steps.schedule.outputs.run == 'true'
+        run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        if: steps.schedule.outputs.run == 'true'
+        with:
+          path: .cache
+          key: procurement-${{ github.run_id }}
+          restore-keys: procurement-
+      - name: Refresh and validate official data
+        if: steps.schedule.outputs.run == 'true'
+        run: python scripts/refresh.py procurement --incremental
+      - name: Commit verified snapshot
+        if: steps.schedule.outputs.run == 'true'
+        run: python scripts/commit_refresh.py procurement
