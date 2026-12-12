@@ -12,7 +12,7 @@ def briefing():
     lines=['# Territory briefing · '+today.strftime('%Y-%m-%d'),'','Research priorities, not deal forecasts.','', '## New strategic signals','']
     new=[x for x in intelligence['signals'] if (x.get('discoveredAt') or '')>=one_week]
     lines += ['- ['+x['title']+']('+x['sourceUrl']+')' for x in new] or ['No newly verified signals in the last seven days.']
-    lines += ['', '## Open RFX matches','']
+    lines += ['', '## Open RFx matches','']
     notices=[n for n in intelligence['rfx'] if n['closingDate']>today.isoformat() and not n.get('broad')]
     lines += ['- ['+n['title']+']('+n['sourceUrl']+') · closes '+n['closingDate'] for n in notices] or ['No verified open matches in the connected feed; consult coverage for unavailable sources.']
     lines += ['', '## Upcoming published expirations','']

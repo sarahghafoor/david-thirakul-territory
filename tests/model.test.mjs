@@ -35,7 +35,7 @@ test('Unknown terms produce no dates; published dates take precedence over estim
   const dated=snapshot.records.find(r=>r.endDate);assert.ok(dated);assert.equal(endDate(dated).date,dated.endDate);
   const estimated={...r,term:'12 months',awardDate:'2026-01-31',startDate:null};assert.deepEqual(endDate(estimated),{date:'2027-01-31',method:'Estimated using award date as a proxy'});
 });
-test('Open RFX filtering rejects expired, cancelled and unclassified notices by default',()=>{
+test('Open RFx filtering rejects expired, cancelled and unclassified notices by default',()=>{
   const now=new Date('2026-12-11T12:00:00Z');const r={id:'test-only',closingDate:'2026-12-12T12:00:00Z',status:'Open',solutionAreas:['ERP and financial management']};
   assert.equal(openRfx([r],now).length,1);assert.equal(openRfx([{...r,closingDate:'2026-12-10T12:00:00Z'}],now).length,0);
   assert.equal(openRfx([{...r,status:'Cancelled'}],now).length,0);assert.equal(openRfx([{...r,broad:true,solutionAreas:[]}],now).length,0);

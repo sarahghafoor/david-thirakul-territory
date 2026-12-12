@@ -5,7 +5,7 @@ export const ACCOUNTS = [
   {id:'gov-nl',name:'Government of NL',full:'Government of Newfoundland and Labrador',region:'Newfoundland and Labrador'},
   {id:'nl-health',name:'NL Health Services',full:'Newfoundland and Labrador Health Services',region:'Newfoundland and Labrador'},
 ];
-export const TABS=['Territory overview','Opportunity radar','Renewal calendar','Open RFXs','Technology footprint','Contract awards','Supplier activity','Advisory signals','Spending analysis','Needs review','Sources & coverage'];
+export const TABS=['Territory overview','Opportunity radar','Renewal calendar','Open RFx','Technology footprint','Contract awards','Supplier activity','Advisory signals','Spending analysis','Needs review','Sources & coverage'];
 export const SOFTWARE_TYPES=['Software / licensing','Support / maintenance / hosting','Implementation / integration','Mixed software and services'];
 export const PURCHASE_TYPES=[...SOFTWARE_TYPES,'Advisory / assessment','Staffing / professional services','Unclear purchase type'];
 export const AREAS=['ERP and financial management','Human capital management','Procurement and supplier management','Travel, expense and invoice management','Data, analytics and business platforms','Customer and citizen experience','Supply chain and logistics','Enterprise asset management','Business process transformation','Digital adoption','External workforce management','Business AI','Sustainability and ESG','Industry-specific solutions'];

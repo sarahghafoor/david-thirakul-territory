@@ -12,7 +12,7 @@ Research priorities, not deal forecasts.
 - [Expanded online services and administrative simplification](https://www.gov.nl.ca/budget/2026/what-you-need-to-know/a-plan-for-our-future/)
 - [Independent assessment of SAP ERP transformation](https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a8a7017a-816f-431a-b493-87b77fda370d)
 
-## Open RFX matches
+## Open RFx matches
 
 No verified open matches in the connected feed; consult coverage for unavailable sources.
 

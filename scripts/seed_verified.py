@@ -131,7 +131,7 @@ signal('saaq-independent-sap-assessment-2026','saaq','Independent assessment of 
   'The original award value is CAD $117,584 and the award date is November 23, 2026. This is an advisory engagement, not a software purchase.'],
  "Services visant l'obtention",
  ['ERP and financial management','Business process transformation'],['S/4HANA','Signavio','LeanIX'],
- 'An independent ERP-transformation assessment may justify a discussion about the current roadmap, governance and business-process priorities. It does not establish an SAP software purchase or a forthcoming competitive RFX.',
+ 'An independent ERP-transformation assessment may justify a discussion about the current roadmap, governance and business-process priorities. It does not establish an SAP software purchase or a forthcoming competitive RFx.',
  ['ERP transformation executive','Chief information officer','Finance transformation lead','Program assurance lead'],
  'What decisions will the independent assessment inform, and which roadmap and process-governance questions remain open?',
  'Engage the ERP program owner to understand the assessment’s scope and decision process, using the original advisory evidence.',

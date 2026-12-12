@@ -30,7 +30,7 @@ Buyer identity governs account mapping. MCN includes CSPQ and Infrastructures te
 
 Full backfills periodically catch older revisions. Incremental jobs retain valid history from the latest repository snapshot. Reclassification does not modify browser reviews. Never delete source-backed history to repair a classifier.
 
-## Strategic research and RFXs
+## Strategic research and RFx
 
 `scripts/refresh.py intelligence` checks official sites, budgets, ministry publications, project dashboards and news, verifies existing scored evidence, refreshes CanadaBuys and reports supplemental-source access. Gates are not bypassed, and inaccessible feeds do not mean zero opportunities.
 
@@ -38,7 +38,7 @@ Discoveries await verification in Sources & coverage. To promote a candidate, ve
 
 Scoring bounds: fit 30, timing 25, funding 20, need 15, source 10. Explain each component. Budget amounts, deficit relief and cost baselines are not SAP revenue. Scores prioritize research, not winning probabilities.
 
-Open RFXs require published open/active status and a future closing timestamp. The official open-only CSV provides status evidence; deadlines are independently checked. Buyer identity must match an account. Broad IT is opt-in; expired, cancelled, closed and unverified notices cannot appear open.
+Open RFx require published open/active status and a future closing timestamp. The official open-only CSV provides status evidence; deadlines are independently checked. Buyer identity must match an account. Broad IT is opt-in; expired, cancelled, closed and unverified notices cannot appear open.
 
 ## Renewals and coverage
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 ACCOUNTS=['all','saaq','sante-quebec','mcn','gov-nl','nl-health']
-TABS=['Territory overview','Opportunity radar','Renewal calendar','Open RFXs','Technology footprint','Contract awards','Supplier activity','Advisory signals','Spending analysis','Needs review','Sources & coverage']
+TABS=['Territory overview','Opportunity radar','Renewal calendar','Open RFx','Technology footprint','Contract awards','Supplier activity','Advisory signals','Spending analysis','Needs review','Sources & coverage']
 errors=[];artifacts=ROOT/'artifacts';artifacts.mkdir(exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless=True)

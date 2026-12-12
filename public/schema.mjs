@@ -37,7 +37,7 @@ export function validateIntelligence(value) {
   }
   ids.clear();
   for(const n of value.rfx) {
-    requireValue(typeof n.id==='string'&&!ids.has(n.id)&&account(n.account)&&url(n.sourceUrl)&&Number.isFinite(Date.parse(n.closingDate))&&typeof n.status==='string','Invalid RFX'); ids.add(n.id);
+    requireValue(typeof n.id==='string'&&!ids.has(n.id)&&account(n.account)&&url(n.sourceUrl)&&Number.isFinite(Date.parse(n.closingDate))&&typeof n.status==='string','Invalid RFx'); ids.add(n.id);
   }
   return value;
 }
