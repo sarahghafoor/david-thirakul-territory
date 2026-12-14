@@ -9,7 +9,7 @@ def run(argv,**kwargs):return subprocess.run(argv,cwd=ROOT,check=True,**kwargs)
 if args.action=='prepare':
     identity=json.loads(run([gh,'api','user','--jq','{login: .login, id: .id}'],capture_output=True,text=True).stdout)
     run(['git','config','user.name',identity['login']]);run(['git','config','user.email',str(identity['id'])+'+'+identity['login']+'@users.noreply.github.com'])
-    expected='https://github.com/sarahghafoor/david-thirakul-territory.git'
+    expected='https://github.com/sarahghafoor/public-sector-account-intelligence.git'
     current=subprocess.run(['git','remote','get-url','origin'],cwd=ROOT,capture_output=True,text=True)
     if current.returncode:run(['git','remote','add','origin',expected])
     elif current.stdout.strip()!=expected:raise RuntimeError('Existing origin differs; refusing to replace it')
@@ -21,4 +21,4 @@ if args.action=='prepare':
     print('Prepared reviewed source and actual data for the private GitHub repository.')
 else:
     run(['git','-c','credential.helper=','-c','credential.helper=!'+shlex.quote(gh)+' auth git-credential','push','-u','origin','main'])
-    print('Published source to https://github.com/sarahghafoor/david-thirakul-territory')
+    print('Published source to https://github.com/sarahghafoor/public-sector-account-intelligence')

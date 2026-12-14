@@ -3,7 +3,7 @@ import argparse,json,os,urllib.request,urllib.error
 p=argparse.ArgumentParser();p.add_argument('--probe',action='store_true');args=p.parse_args()
 visibility=os.environ.get('PAGES_VISIBILITY','private').lower()
 if visibility not in ['private','public']:raise RuntimeError('PAGES_VISIBILITY must be private or public')
-repository=os.environ.get('GITHUB_REPOSITORY','sarahghafoor/david-thirakul-territory')
+repository=os.environ.get('GITHUB_REPOSITORY','sarahghafoor/public-sector-account-intelligence')
 token=os.environ.get('GH_TOKEN')
 if not token:raise RuntimeError('GitHub credential required to verify Pages privacy')
 request=urllib.request.Request('https://api.github.com/repos/'+repository+'/pages',headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'})

@@ -1,14 +1,14 @@
 # Public Sector Account Intelligence
 
-A GitHub-only account dashboard for **David Thirakul’s Canadian public-sector territory**: SAAQ, Santé Québec and its integrated institutions, MCN, Government of NL, and NL Health Services.
+A GitHub-only account dashboard for **Canadian provincial public-sector accounts**: SAAQ, Santé Québec and its integrated institutions, MCN, Government of NL, and NL Health Services.
 
 Includes the eleven requested views, account-wide filters, evidence-based procurement classification, review backups, original-award analysis, labelled renewal dates and strategic facts separated from SAP hypotheses. No fictional contracts or opportunities populate the dashboard.
 
-[Open the dashboard](https://sarahghafoor.github.io/david-thirakul-territory/)
+[Open the dashboard](https://sarahghafoor.github.io/public-sector-account-intelligence/)
 
 ## Hosting and privacy
 
-Source repository: `https://github.com/sarahghafoor/david-thirakul-territory`. The repository and dashboard are public. GitHub Pages serves the dashboard; GitHub Actions refreshes shared data and verifies that Pages visibility matches `PAGES_VISIBILITY=public` before deploying.
+Source repository: `https://github.com/sarahghafoor/public-sector-account-intelligence`. The repository and dashboard are public. GitHub Pages serves the dashboard; GitHub Actions refreshes shared data and verifies that Pages visibility matches `PAGES_VISIBILITY=public` before deploying.
 
 The code, published government datasets and generated account hypotheses are publicly accessible. Manual browser reviews remain local and are never included in deployment. No other hosting provider is used. Private Pages would require an eligible GitHub Enterprise Cloud organization and an explicit visibility change.
 
