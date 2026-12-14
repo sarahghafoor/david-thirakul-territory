@@ -1,11 +1,23 @@
 # GitHub operations runbook
 
+## Public publication
+
+Use this route only after the owner chooses public access. It exposes the repository contents, published government datasets and generated SAP account hypotheses. Manual reviews remain in browser storage.
+
+1. Open repository **Settings → General → Danger Zone → Change repository visibility** and choose **Public**.
+2. Under **Settings → Secrets and variables → Actions → Variables**, add `PAGES_VISIBILITY` with value `public`.
+3. Under **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
+4. Under **Actions → Publish GitHub Pages**, select **Run workflow**.
+5. After deployment succeeds, copy **Settings → Pages → Visit site** to share the dashboard. Visitors do not need repository access.
+
+The visibility check refuses publication when Pages does not match the selected value. An absent variable defaults to private; enabling Pages alone does not override that choice.
+
 ## Private publication
 
 1. Keep the repository private. GitHub private Pages requires an eligible Enterprise organization configuration; a private personal repository alone is insufficient.
 2. Enable GitHub Pages using GitHub Actions in repository Settings → Pages. Configure site visibility as private where the organization’s plan supports it.
-3. Confirm `GET /repos/OWNER/REPO/pages` returns `public: false`. The deployment workflow enforces this check before uploading any dashboard artifact. Never remove the check to work around missing private access.
-4. Trigger **Publish private GitHub Pages**. Record the actual deployment URL and verify it requires GitHub sign-in and authorized repository access.
+3. Leave `PAGES_VISIBILITY` unset or set it to `private`. Confirm `GET /repos/OWNER/REPO/pages` returns `public: false`. The deployment workflow verifies the selected visibility before uploading an artifact.
+4. Trigger **Publish GitHub Pages**. Record the actual deployment URL and verify it requires GitHub sign-in and authorized repository access.
 5. Run **Validate application**, then trigger both refresh workflows. Check their validated commits and subsequent Pages deployments before considering production refreshes verified.
 
 The repository URL is not a dashboard URL. Until a private Pages deployment succeeds, use the local preview or inspect source/data in GitHub. No external hosting account, application API credentials or frontend tokens are needed.

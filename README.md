@@ -6,9 +6,9 @@ Includes the eleven requested views, account-wide filters, evidence-based procur
 
 ## Hosting and privacy
 
-Source repository: `https://github.com/sarahghafoor/david-thirakul-territory`. The repository is private. GitHub Pages serves the static dashboard; GitHub Actions refreshes and commits shared data. The Pages workflow refuses to upload or deploy assets unless GitHub’s API reports `public: false` for the Pages site.
+Source repository: `https://github.com/sarahghafoor/david-thirakul-territory`. The repository is currently private. GitHub Pages serves the static dashboard; GitHub Actions refreshes shared data. Deployment defaults to private and verifies that the actual Pages visibility matches the repository variable `PAGES_VISIBILITY`.
 
-Private repository visibility does not automatically make a Pages site private. Private Pages access requires an eligible GitHub Enterprise organization configuration. Publication remains blocked until that setting is verified. No other hosting provider is used.
+Private Pages access requires an eligible GitHub Enterprise Cloud organization. Public hosting is available by making this repository public, selecting `PAGES_VISIBILITY=public`, and enabling GitHub Actions as the Pages source. These changes expose the code, published datasets and generated account hypotheses; manual browser reviews remain local. No other hosting provider is used.
 
 GitHub Pages provides no application API. Manual decisions persist in the browser’s IndexedDB, separated from shared data and preserved across automated refreshes. Export/import backups transfer decisions to another browser or device. Reviews are never committed to the repository. Clearing browser storage removes local decisions; keep a backup.
 

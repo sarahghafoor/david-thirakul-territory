@@ -1,4 +1,4 @@
-name: Publish private GitHub Pages
+name: Publish GitHub Pages
 on:
   push:
     branches: [main]
@@ -26,10 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check private Pages eligibility
+      - name: Check selected Pages visibility
         id: access
         env:
           GH_TOKEN: ${{ github.token }}
+          PAGES_VISIBILITY: ${{ vars.PAGES_VISIBILITY || 'private' }}
         run: python scripts/check_pages.py --probe
   deploy:
     needs: access
@@ -45,15 +46,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify private Pages access before publishing
+      - name: Verify selected Pages visibility before publishing
         env:
           GH_TOKEN: ${{ github.token }}
+          PAGES_VISIBILITY: ${{ vars.PAGES_VISIBILITY || 'private' }}
         run: python scripts/check_pages.py
       - uses: actions/configure-pages@v5
       - run: python scripts/build.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Publish private dashboard
+      - name: Publish dashboard
         id: deployment
         uses: actions/deploy-pages@v4
