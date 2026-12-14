@@ -4,11 +4,13 @@ A GitHub-only account dashboard for **David Thirakul’s Canadian public-sector 
 
 Includes the eleven requested views, account-wide filters, evidence-based procurement classification, review backups, original-award analysis, labelled renewal dates and strategic facts separated from SAP hypotheses. No fictional contracts or opportunities populate the dashboard.
 
+[Open the dashboard](https://sarahghafoor.github.io/david-thirakul-territory/)
+
 ## Hosting and privacy
 
-Source repository: `https://github.com/sarahghafoor/david-thirakul-territory`. The repository is currently private. GitHub Pages serves the static dashboard; GitHub Actions refreshes shared data. Deployment defaults to private and verifies that the actual Pages visibility matches the repository variable `PAGES_VISIBILITY`.
+Source repository: `https://github.com/sarahghafoor/david-thirakul-territory`. The repository and dashboard are public. GitHub Pages serves the dashboard; GitHub Actions refreshes shared data and verifies that Pages visibility matches `PAGES_VISIBILITY=public` before deploying.
 
-Private Pages access requires an eligible GitHub Enterprise Cloud organization. Public hosting is available by making this repository public, selecting `PAGES_VISIBILITY=public`, and enabling GitHub Actions as the Pages source. These changes expose the code, published datasets and generated account hypotheses; manual browser reviews remain local. No other hosting provider is used.
+The code, published government datasets and generated account hypotheses are publicly accessible. Manual browser reviews remain local and are never included in deployment. No other hosting provider is used. Private Pages would require an eligible GitHub Enterprise Cloud organization and an explicit visibility change.
 
 GitHub Pages provides no application API. Manual decisions persist in the browser’s IndexedDB, separated from shared data and preserved across automated refreshes. Export/import backups transfer decisions to another browser or device. Reviews are never committed to the repository. Clearing browser storage removes local decisions; keep a backup.
 
